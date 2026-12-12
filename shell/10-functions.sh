@@ -5,16 +5,17 @@ if [ $USERID -ne 0 ]; then
     exit 1
 fi
 validate() {
-    if [ $? -ne 0 ]; then
-        echo "$1 ... FAILURE"
+    if [ $1 -ne 0 ]; then
+        echo "$2 ... FAILURE"
         exit 1
     else
-        echo "$1 ... SUCCESS"
+        echo "$2 ... SUCCESS"
     fi
 }
 
 dnf install nginx -y
-validate "Installing Nginx"
+validate $? "Installing Nginx"
 dnf install mysql -y
-validate "Installing MySQL"
+validate $? "Installing MySQL"
 dnf install nodejs -y
+validate $? "Installing nodejs"
